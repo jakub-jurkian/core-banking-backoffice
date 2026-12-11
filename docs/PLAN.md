@@ -7,18 +7,20 @@ Cel: 100% (komplet poziomów 1–5)
 - `[ ]` do zrobienia, `[~]` w trakcie, `[x]` zrobione i sprawdzone
 - Tag przy pozycji: [P1]–[P5] to poziom wymagań, bez tagu – reszta (start, oddanie). Wyższy poziom liczy się tylko przy komplecie niższych, a bez pełnego [P1] nie ma obrony
 - Każda pozycja: kod wymagania – co konkretnie robię → po czym poznam, że działa
-- Commit opisuje jedną funkcję, np. `[P1] R1.3: dodanie rachunku zwraca 201 z Location`
+- Gałęzie to ID wymagania - np `R1.2`
+- Commit opisuje jedną funkcję, np. `dodanie rachunku zwraca 201 z Location`
 
 ## Start projektu
 
-- [ ] Szkielet Spring Boot 4.1 (Java 21, Gradle z wrapperem, `build.gradle` w Groovy DSL) → `./gradlew build` przechodzi
-- [ ] PostgreSQL z `compose.yaml` → `docker compose up -d` uruchamia bazę, a `./gradlew bootRun` łączy się z nią bez błędów
-- [ ] `.gitignore` pomija `build/` i `.gradle/` → `git status` po buildzie ich nie pokazuje
-- [ ] Wymyślone dane startowe w bazie
+- [x] Szkielet Spring Boot 4.1 (Java 21, Gradle z wrapperem, `build.gradle` w Groovy DSL) → `./gradlew build` przechodzi
+- [x] PostgreSQL z `compose.yaml` → `docker compose up -d` uruchamia bazę, a `./gradlew bootRun` łączy się z nią bez błędów
+- [x] `.gitignore` pomija `build/` i `.gradle/` → `git status` po buildzie ich nie pokazuje
+- [x] Wymyślone dane startowe w bazie
 
 ## Poziom 1 [P1] – 60% (laby 06–09 i 13)
 
-- [ ] [P1] R1.2 Lista i rachunek po id – `GET /api/accounts/5` zwraca DTO rachunku → nieznany id daje 404, a endpoint widać w Swagger UI
+- [x] R1.1 Encja główna w PostgreSQL - `Account` wraz z publicznymi metodami zmieniające pola tej encji 
+- [x] R1.2 Lista i rachunek po id – `GET /api/accounts/5` zwraca DTO rachunku → nieznany id daje 404, a endpoint widać w Swagger UI
 - [ ] ...
 
 ## Poziom 2 [P2] – +10% (laby 09–10)
@@ -43,13 +45,6 @@ Cel: 100% (komplet poziomów 1–5)
 - [ ] `DEKLARACJA_AI.md` wypełniona i w katalogu głównym repozytorium, `ai-log/README.md` aktualny
 - [ ] `./gradlew test` i `./gradlew build` przechodzą na czysto
 - [ ] ...
-
-## Decyzje
-
-Format: decyzja – dlaczego.
-
-- Kontroler tylko woła serwis, logika stoi w serwisie – API i panel Thymeleaf korzystają z tego samego serwisu (R1.3, R1.6).
-- ...
 
 ## Notatki z sesji
 

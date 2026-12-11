@@ -63,3 +63,15 @@ i sprawdzenie danych w bazie
 - Zapis rozmowy: `ai-log/02-encje-jpa-i-dane-startowe.md` (eksport sesji)
 - Commity: `c2969de` (kod z AI: `DataSeeder`; repozytoria, konstruktory i metody encji napisałem sam),
 `64c38a4` (encje napisane samodzielnie według wskazówek AI, bez kodu z AI)
+
+### 3. Endpointy R1.2: lista, rachunek po id, DTO i OpenAPI
+
+- Narzędzie: Claude Code
+- Cel: decyzja, czy encja `Account` ma mieć gettery i gdzie mapować encję na DTO; przegląd R1.2
+- Co zrobiło AI: doradziło gettery bez setterów i mapowanie w serwisie przez `AccountDto.from`;
+dopisało gettery w `Account`; wskazało brak `@Service` i nieużywany import; sprawdziło build, testy
+i endpointy (lista 200, po id 200, nieznany id 404, oba endpointy w `/v3/api-docs` i Swagger UI)
+- Moja praca i sprawdzenie: `AccountController`, `AccountService`, `AccountDto` z metodą `from`,
+endpoint `GET /api/accounts/{id}` z 404, dodanie springdoc
+- Zapis rozmowy: `ai-log/03-endpointy-r1-2.md` (eksport sesji)
+- Commity: `4ae0c12` (gettery w `Account` z AI, reszta moja), `88aa85f` i commit ze springdoc (bez kodu z AI)
