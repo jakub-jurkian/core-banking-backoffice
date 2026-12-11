@@ -47,3 +47,19 @@ dalsze kroki działania
 - Zapis rozmowy: `ai-log/01-analiza-wymagan.md` (eksport poleceniem `/export`)
 - Commity: brak
 
+### 2. Encje JPA i dane startowe
+
+- Narzędzie: Claude Code
+- Cel: wybór sposobu tworzenia tabel (bez migracji, zgodnie z R1.1), konfiguracja zależności JPA,
+przegląd encji, projekt pól dziennika audytu i sposób ładowania danych startowych
+- Co zrobiło AI: zaproponowało tworzenie tabel przez Hibernate (`ddl-auto=update`) i dane startowe
+ładowane klasą w Javie; wyjaśniło działanie `@Entity`; dwa razy przejrzało moje encje i wskazało błędy
+(zły import `@Version`, `mappedBy`, brak `not null`, nazwy enumów); zaproponowało pola encji `AuditLog`;
+napisało całą klasę `DataSeeder` i sprawdziło ją na kopii projektu z tymczasową bazą
+- Moja praca i sprawdzenie: encje `Account`, `Transaction`, `AuditLog` i enumy oraz ich poprawki po
+przeglądzie; repozytoria `AccountRepository` i `TransactionRepository`; konstruktory i metody publiczne
+encji; poprawienie błędów w `deposit`/`withdraw` i w konstruktorze `Transaction`; uruchomienie seedera
+i sprawdzenie danych w bazie
+- Zapis rozmowy: `ai-log/02-encje-jpa-i-dane-startowe.md` (eksport sesji)
+- Commity: `c2969de` (kod z AI: `DataSeeder`; repozytoria, konstruktory i metody encji napisałem sam),
+`64c38a4` (encje napisane samodzielnie według wskazówek AI, bez kodu z AI)
