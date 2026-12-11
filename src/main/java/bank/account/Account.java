@@ -71,4 +71,28 @@ public class Account {
     public void close() {
         this.status = AccountStatus.CLOSED;
     }
+
+    public Long getId() {
+        return this.id;
+    }
+
+    public String getOwnerName() {
+        return this.ownerName;
+    }
+
+    public BigDecimal getBalance() {
+        return this.balance;
+    }
+
+    public BigDecimal getWithdrawalLimit() {
+        return this.withdrawalLimit;
+    }
+
+    public AccountStatus getStatus() {
+        return this.status;
+    }
+
+    public LocalDateTime getOpenedAt() {
+        return this.openedAt;
+    }
 }
