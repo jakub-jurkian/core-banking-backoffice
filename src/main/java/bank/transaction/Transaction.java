@@ -42,4 +42,12 @@ public class Transaction {
 
     protected Transaction() {
     }
+
+    public Transaction(Account account, TransactionType type, BigDecimal amount, String title) {
+        this.account = account;
+        this.type = type;
+        this.amount = amount;
+        this.title = title;
+        this.createdAt = LocalDateTime.now();
+    }
 }

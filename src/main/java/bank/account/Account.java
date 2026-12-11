@@ -47,4 +47,28 @@ public class Account {
 
     protected Account() {
     }
+
+    public Account(String ownerName, BigDecimal withdrawalLimit) {
+        this.ownerName = ownerName;
+        this.withdrawalLimit = withdrawalLimit;
+        this.status = AccountStatus.ACTIVE;
+        this.balance = BigDecimal.ZERO;
+        this.openedAt = LocalDateTime.now();
+    }
+
+    public void deposit(BigDecimal amount) {
+        this.balance = this.balance.add(amount);
+    }
+
+    public void withdraw(BigDecimal amount) {
+        this.balance = this.balance.subtract(amount);
+    }
+
+    public void freeze() {
+        this.status = AccountStatus.FROZEN;
+    }
+
+    public void close() {
+        this.status = AccountStatus.CLOSED;
+    }
 }
