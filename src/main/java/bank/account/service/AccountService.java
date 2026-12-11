@@ -22,4 +22,10 @@ public class AccountService {
         List<Account> accounts = accountRepository.findAll();
         return accounts.stream().map(AccountDto::from).toList();
     }
+
+    @Transactional(readOnly = true)
+    public AccountDto getAccount(Long id) {
+        Account account = accountRepository.findById(id).orElseThrow();
+        return AccountDto.from(account);
+    }
 }
