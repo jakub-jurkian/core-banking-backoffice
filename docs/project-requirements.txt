@@ -1,0 +1,122 @@
+Wyzwanie projektowe
+Projekt jest wart 40 punktów. Do zaliczenia potrzeba co najmniej 20,4 punktu (51% wyniku z obrony).
+
+
+Projekt zaliczeniowy: aplikacja Spring Boot z encją główną i podrzędną
+
+Aplikacja w Spring Boot 4.1 (Java 21, Gradle w Groovy DSL) z bazą PostgreSQL. REST API i panel w Thymeleaf dla encji głównej i jednej encji podrzędnej w relacji jeden-do-wielu.
+Temat jest dowolny. Wymagania tworzą pięć poziomów; wymaganie z wyższego poziomu liczy się przy spełnionych niższych.
+
+Do oddania: repozytorium, w którym README.md opisuje obie encje z regułami i wymienia spełnione wymagania, oraz deklaracja AI (DEKLARACJA_AI.md i dziennik ai-log/README.md).
+
+Obrona trwa 30 minut i odbywa się bez AI. Autor wyjaśnia w kodzie jedno albo dwa wymagania z poziomu 1, potem wprowadza 4 zmiany w kodzie. Brak wyjaśnienia albo nieudana zmiana odbiera wartość wymagania.
+
+
+Poziom 2: encja podrzędna i wydajne zapytania
+
++10% wyniku, laboratoria 09–10
+
+R2.1 Encja podrzędna i relacja 1:N
+
+Encja podrzędna z relacją do encji głównej (@ManyToOne i @OneToMany(mappedBy)). Lista elementów podrzędnych jednego elementu głównego i dodanie elementu podrzędnego; nieznany element główny daje 404.
+
+4%
+R2.2 Lista podrzędnych bez N+1
+
+Lista wszystkich elementów podrzędnych pokazuje pole tekstowe ich elementu głównego, a liczba zapytań SQL nie zależy od liczby elementów (brak problemu N+1).
+
+3%
+R2.3 Stronicowanie i filtr w bazie
+
+Lista elementów głównych jest stronicowana (page, size, domyślny rozmiar i górny limit ustawione jawnie) i filtrowana po polu wyliczeniowym; filtr działa w bazie, a liczba elementów na stronach uwzględnia filtr.
+
+3%
+Poziom 3: transakcje i współbieżność
+
++10% wyniku, laboratorium 11
+
+R3.1 Operacja na dwóch tabelach w jednej transakcji
+
+Jedna operacja opisana w README.md zmienia dwie tabele w jednej transakcji: gdy coś się nie uda po pierwszym zapisie, w bazie nie zostaje żadna zmiana.
+
+4%
+R3.2 Wersja encji i konflikt 409
+
+Encja główna ma wersję (@Version). Zmiana na podstawie nieaktualnej wersji daje 409 w formacie Problem Details, a nie 500.
+
+3%
+R3.3 Dziennik w osobnej transakcji
+
+Operacja z R3.1 zapisuje wpis do dziennika w osobnej transakcji (REQUIRES_NEW); wpis zostaje także wtedy, gdy operacja zostanie wycofana.
+
+3%
+Poziom 4: pliki
+
++10% wyniku, laboratoria 12–13
+
+R4.1 Załącznik: wysyłanie i pobieranie pliku
+
+Do elementu głównego dołącza się plik (multipart/form-data); dozwolone typy i największy rozmiar opisuje README.md. Plik da się pobrać z poprawnym Content-Type i nazwą w Content-Disposition. Plik za duży albo niedozwolonego typu daje błąd w formacie Problem Details i niczego nie zapisuje.
+
+4%
+R4.2 Eksport CSV
+
+Eksport listy elementów głównych do pliku CSV pobieranego przez przeglądarkę: wiersz nagłówka, jeden wiersz na element, wartość z przecinkiem albo cudzysłowem zapisana zgodnie z formatem CSV.
+
+3%
+R4.3 Pliki w panelu
+
+Strona elementu w panelu pokazuje listę jego plików z odnośnikami do pobrania i ma formularz wysyłania pliku. Odrzucony plik daje komunikat na tej stronie, a nie stronę błędu.
+
+3%
+Poziom 5: testy i Spring Security
+
++10% wyniku, laboratoria 04, 06, 09, 11, 14
+
+R5.1 Testy kontrolera REST
+
+Testy kontrolera REST (@WebMvcTest, serwis jako atrapa @MockitoBean) sprawdzają co najmniej odpowiedź poprawną, błąd walidacji i 404.
+
+3%
+R5.2 Test na PostgreSQL w Testcontainers
+
+Co najmniej jeden test na prawdziwym PostgreSQL w Testcontainers sprawdza filtr albo stronicowanie z R2.3 albo to, że wycofana operacja z R3.1 nie zostawia zmian.
+
+2%
+R5.3 Spring Security, BCrypt, logowanie
+
+Spring Security: użytkownicy w bazie, hasła w BCrypt. Panel wymaga logowania formularzem, API logowania HTTP Basic; żądanie do API bez logowania daje 401.
+
+3%
+R5.4 Dwie role i 403
+
+Co najmniej dwie role z różnymi uprawnieniami opisanymi w README.md (np. obie czytają, tylko jedna usuwa), w API i w panelu; brak uprawnienia daje 403.
+
+R1.1 Encja główna w PostgreSQL
+
+Encja główna jest encją JPA zapisywaną w PostgreSQL uruchamianym z compose.yaml. Tabelę tworzy Hibernate (spring.jpa.hibernate.ddl-auto=update). Dane zostają po restarcie aplikacji.
+
+10%
+R1.2 Lista, element po id, DTO i OpenAPI
+
+Lista elementów i jeden element po id; nieznany id daje 404. API zwraca DTO (np. rekord), nigdy encję. Dokumentacja OpenAPI (springdoc) pokazuje wszystkie endpointy.
+
+10%
+R1.3 Dodanie, zmiana i usunięcie przez serwis
+
+Dodanie (POST, 201 z nagłówkiem Location), zmiana (PUT albo PATCH, 200) i usunięcie (DELETE, 204). Logika stoi w warstwie serwisu, a kontroler tylko ją woła.
+
+10%
+R1.4 Walidacja trzech pól
+
+Walidacja (Bean Validation) sprawdza wszystkie trzy pola według reguł z README.md przy dodaniu i przy zmianie. Błędne dane dają 400 z listą błędnych pól i niczego nie zapisują.
+
+10%
+R1.5 Problem Details i reguła biznesowa 409
+
+Wszystkie błędy API (400, 404, 409) wracają jako Problem Details (application/problem+json) z jednego miejsca w kodzie, bez śladu stosu. Jedna reguła biznesowa opisana w README.md (np. elementu w danym stanie nie wolno zmienić) daje 409.
+
+10%
+R1.6 Panel w Thymeleaf z formularzem
+
+Panel w Thymeleaf: strona z listą elementów i formularz dodania, który korzysta z tego samego serwisu co API. Błędy walidacji pokazują się przy polach, a wpisane wartości zostają w formularzu. Po zapisie następuje przekierowanie na listę (wzorzec Post/Redirect/Get), więc odświeżenie strony nie dodaje elementu drugi raz.
