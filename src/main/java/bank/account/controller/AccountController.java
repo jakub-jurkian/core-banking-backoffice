@@ -26,7 +26,7 @@ public class AccountController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AccountDto> getAccount(@PathVariable String id) {
-        return ResponseEntity.ok(accountService.getAccount(Long.valueOf(id)));
+    public ResponseEntity<AccountDto> getAccount(@PathVariable Long id) {
+        return ResponseEntity.of(accountService.getAccount(id));
     }
 }

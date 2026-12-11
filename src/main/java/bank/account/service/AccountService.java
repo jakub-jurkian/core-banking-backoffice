@@ -1,6 +1,7 @@
 package bank.account.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,8 +25,8 @@ public class AccountService {
     }
 
     @Transactional(readOnly = true)
-    public AccountDto getAccount(Long id) {
-        Account account = accountRepository.findById(id).orElseThrow();
-        return AccountDto.from(account);
+    public Optional<AccountDto> getAccount(Long id) {
+        return accountRepository.findById(id)
+                .map(AccountDto::from);
     }
 }
