@@ -64,6 +64,11 @@ public class Account {
         this.balance = this.balance.subtract(amount);
     }
 
+    public void editAccount(String ownerName, BigDecimal withdrawalLimit) {
+        this.ownerName = ownerName;
+        this.withdrawalLimit = withdrawalLimit;
+    }
+
     public void freeze() {
         this.status = AccountStatus.FROZEN;
     }

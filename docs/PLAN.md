@@ -21,7 +21,7 @@ Cel: 100% (komplet poziomów 1–5)
 
 - [x] R1.1 Encja główna w PostgreSQL - `Account` wraz z publicznymi metodami zmieniające pola tej encji 
 - [x] R1.2 Lista i rachunek po id – `GET /api/accounts/5` zwraca DTO rachunku → nieznany id daje 404, a endpoint widać w Swagger UI
-- [ ] ...
+- [x] R1.3 Dodanie, zmiana i usunięcie przez serwis
 
 ## Poziom 2 [P2] – +10% (laby 09–10)
 

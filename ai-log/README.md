@@ -75,3 +75,20 @@ i endpointy (lista 200, po id 200, nieznany id 404, oba endpointy w `/v3/api-doc
 endpoint `GET /api/accounts/{id}` z 404, dodanie springdoc
 - Zapis rozmowy: `ai-log/03-endpointy-r1-2.md` (eksport sesji)
 - Commity: `4ae0c12` (gettery w `Account` z AI, reszta moja), `88aa85f` i commit ze springdoc (bez kodu z AI)
+
+### 4. Przegląd R1.2 i R1.3: dodanie, zmiana i usunięcie rachunku
+
+- Narzędzie: Claude Code
+- Cel: sprawdzenie samodzielnie napisanych endpointów R1.2 i R1.3 względem wymagań; sposób zablokowania
+usunięcia rachunku, który ma transakcje
+- Co zrobiło AI: przejrzało kontroler, serwis, encję i DTO; wskazało błąd 500 przy `DELETE` rachunku
+z transakcjami (klucz obcy `account_id`), 204 zamiast 404 dla nieznanego id (`deleteById` w Spring Data 3
+nie rzuca wyjątku), wyjątek HTTP w serwisie i nieużywany kod; opisało cztery sposoby blokady usunięcia
+i poleciło zapytanie `existsByAccountId`; po mojej poprawce wskazało, że zwykły `Exception` daje 500
+i nie wycofuje transakcji, oraz podwójne pobieranie rachunku; skompilowało projekt
+- Moja praca i sprawdzenie: `POST`, `PUT` i `DELETE` w `AccountController`, metody `addAccount`,
+`editAccount`, `deleteAccount` w `AccountService`, `AccountCreateDto`, `AccountEditDto`,
+`Account.editAccount`, `existsByAccountId` w `TransactionRepository` i poprawki po przeglądzie;
+sprawdzenie endpointów w Swagger UI
+- Zapis rozmowy: `ai-log/04-endpointy-r1-3.md` (eksport sesji)
+- Commity: brak (kod napisany samodzielnie, AI tylko przeglądało)
