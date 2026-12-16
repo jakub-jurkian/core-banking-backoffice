@@ -92,3 +92,21 @@ i nie wycofuje transakcji, oraz podwójne pobieranie rachunku; skompilowało pro
 sprawdzenie endpointów w Swagger UI
 - Zapis rozmowy: `ai-log/04-endpointy-r1-3.md` (eksport sesji)
 - Commity: brak (kod napisany samodzielnie, AI tylko przeglądało)
+
+### 5. Walidacja trzech pól R1.4
+
+- Narzędzie: Claude Code
+- Cel: obsługa błędów walidacji w kontrolerze (przed globalną obsługą z R1.5) i sposób, żeby nowy
+rachunek mógł mieć tylko status `ACTIVE` albo `FROZEN`, a przy zmianie dowolny; sprawdzenie R1.4
+przed commitem
+- Co zrobiło AI: wyjaśniło `@ExceptionHandler` dla `MethodArgumentNotValidException` w kontrolerze
+i pokazało przykład zwracający 400 z mapą pole → komunikat; zwróciło uwagę, że zła wartość enuma kończy
+się `HttpMessageNotReadableException`, a nie błędem walidacji; zaproponowało własną adnotację
+`@AllowedStatus` z walidatorem `ConstraintValidator` tylko w `AccountCreateDto`; dopisało reguły walidacji
+w `README.md` projektu (według mojej treści);
+- Moja praca i sprawdzenie: adnotacje Bean Validation w `AccountCreateDto` i `AccountEditDto`, zależność
+`spring-boot-starter-validation`, status w konstruktorze i `editAccount` encji `Account`, treść reguł
+walidacji; przepisanie handlera i adnotacji `@AllowedStatus` do projektu;
+- Zapis rozmowy: `ai-log/05-walidacja-r1-4.md` (eksport sesji)
+- Commity: `<hash>` (kod z AI: reguły walidacji w `README.md`; handler i `@AllowedStatus` przepisane
+według przykładu AI)
