@@ -88,7 +88,7 @@ public class DataSeeder implements ApplicationRunner {
 
     private void seedAccount(AccountSeed seed) {
         BigDecimal limit = new BigDecimal(seed.withdrawalLimit());
-        Account account = accountRepository.save(new Account(seed.ownerName(), limit));
+        Account account = accountRepository.save(new Account(seed.ownerName(), limit, AccountStatus.ACTIVE));
 
         // the seeder tracks the balance itself to choose withdrawals that the rules allow
         BigDecimal balance = BigDecimal.ZERO;

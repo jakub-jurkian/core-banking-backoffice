@@ -23,7 +23,7 @@ public class Account {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 30)
     private String ownerName;
 
     @Column(nullable = false, precision = 19, scale = 2)
@@ -48,10 +48,10 @@ public class Account {
     protected Account() {
     }
 
-    public Account(String ownerName, BigDecimal withdrawalLimit) {
+    public Account(String ownerName, BigDecimal withdrawalLimit, AccountStatus status) {
         this.ownerName = ownerName;
         this.withdrawalLimit = withdrawalLimit;
-        this.status = AccountStatus.ACTIVE;
+        this.status = status;
         this.balance = BigDecimal.ZERO;
         this.openedAt = LocalDateTime.now();
     }
@@ -64,9 +64,10 @@ public class Account {
         this.balance = this.balance.subtract(amount);
     }
 
-    public void editAccount(String ownerName, BigDecimal withdrawalLimit) {
+    public void editAccount(String ownerName, BigDecimal withdrawalLimit, AccountStatus status) {
         this.ownerName = ownerName;
         this.withdrawalLimit = withdrawalLimit;
+        this.status = status;
     }
 
     public void freeze() {

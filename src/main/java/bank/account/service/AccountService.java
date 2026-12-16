@@ -39,7 +39,7 @@ public class AccountService {
 
     @Transactional
     public Long addAccount(AccountCreateDto req) {
-        Account account = new Account(req.ownerName(), req.withdrawalLimit());
+        Account account = new Account(req.ownerName(), req.withdrawalLimit(), req.status());
         Account createdAccount = accountRepository.save(account);
         return createdAccount.getId();
     }
@@ -67,6 +67,6 @@ public class AccountService {
         Account account = accountRepository.findById(accountId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Account not found"));
 
-        account.editAccount(req.ownerName(), req.withdrawalLimit());
+        account.editAccount(req.ownerName(), req.withdrawalLimit(), req.status());
     }
 }
