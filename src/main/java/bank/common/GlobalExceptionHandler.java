@@ -54,7 +54,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     public ProblemDetail handleAccountClosedException(AccountClosedException ex) {
         ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
         pd.setTitle("Account already closed");
-        pd.setDetail("The account is already closed.");
         pd.setType(URI.create("https://example.com/problems/account-closed"));
         return pd;
     }
@@ -78,7 +77,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
-    public ProblemDetail ObjectOptimisticLockingFailureException(ObjectOptimisticLockingFailureException ex) {
+    public ProblemDetail handleObjectOptimisticLockingFailureException(ObjectOptimisticLockingFailureException ex) {
         ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
         log.warn(
                 "Optimistic lock conflict on entity={} identifier={}",
@@ -87,7 +86,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
         pd.setTitle("Conflict");
         pd.setDetail("The resource was modified by another request. Please reload and try again.");
-        pd.setType(URI.create("https://example.com/problems/account-closed"));
+        pd.setType(URI.create("https://example.com/problems/concurrent-modification"));
         return pd;
     }
 }
