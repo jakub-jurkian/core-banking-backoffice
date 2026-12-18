@@ -128,3 +128,23 @@ nieoczekiwanych, `AccountClosedException`, `NotFoundException`, sprawdzenie regu
 opis reguły w `README.md` projektu
 - Zapis rozmowy: `ai-log/06-problem-details-r1-5.md` (eksport sesji)
 - Commity: `<hash>` (kod napisany samodzielnie, AI tylko doradzało i przeglądało)
+
+### 7. Panel Thymeleaf z formularzem R1.6
+
+- Narzędzie: Claude Code
+- Cel: przegląd samodzielnie napisanego panelu Thymeleaf (lista rachunków, formularz dodania,
+sortowanie) względem wymagań R1.6 i propozycje, co jeszcze dodać
+- Co zrobiło AI: przejrzało `AccountViewController`, szablony i konfigurację; zaproponowało tabelę
+zamiast listy w `accounts.html`; sprawdziło R1.6 tymczasowym testem `@WebMvcTest` (usuniętym po
+sprawdzeniu) i wykryło błąd 500 przy nieliczbowym limicie wypłat (rekord DTO nie powstaje, a
+`th:value="${account.ownerName()}"` odwołuje się do `null`); zaproponowało `th:field` i sprawdziło, że
+usuwa błąd; wskazało `CLOSED` na liście statusów, `System.out.println`, brak klasy `error` i linku
+powrotnego; zaproponowało testy panelu, komunikat flash po przekierowaniu i ograniczenie
+`@RestControllerAdvice` do kontrolerów REST
+- Moja praca i sprawdzenie: zależność Thymeleaf, `AccountViewController` z listą, formularzem i
+zapisem (Post/Redirect/Get), szablony `accounts.html` i `account-form.html`, `style.css`, sortowanie
+po id w `AccountService`, poprawki po przeglądzie
+- Zapis rozmowy: `ai-log/07-panel-thymeleaf-r1-6.md` (eksport sesji)
+- Commity: `<hash>` (kod z AI: tabela w `accounts.html`, formularz z `th:field` i
+`@RestControllerAdvice(annotations = RestController.class)` według przykładu AI; reszta napisana
+samodzielnie)
