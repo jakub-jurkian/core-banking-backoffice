@@ -1,0 +1,38 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Accounts</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <h1>Accounts</h1>
+
+    <p th:if="${#lists.isEmpty(accounts)}">No accounts yet.</p>
+
+    <table th:unless="${#lists.isEmpty(accounts)}">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Owner</th>
+          <th>Balance</th>
+          <th>Status</th>
+          <th>Opened</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="a : ${accounts}">
+          <td th:text="${a.id}">1</td>
+          <td th:text="${a.ownerName}">Jan Kowalski</td>
+          <td th:text="${#numbers.formatDecimal(a.balance, 1, 2)}">0.00</td>
+          <td th:text="${a.status}">ACTIVE</td>
+          <td th:text="${#temporals.format(a.openedAt, 'yyyy-MM-dd HH:mm')}">
+            2026-01-01
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <a th:href="@{/accounts/new}">Create new account</a>
+  </body>
+</html>

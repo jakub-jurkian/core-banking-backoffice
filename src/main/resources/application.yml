@@ -8,3 +8,5 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update # R1.1
+  thymeleaf:
+    cache: false
