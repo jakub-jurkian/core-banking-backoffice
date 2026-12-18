@@ -110,3 +110,21 @@ walidacji; przepisanie handlera i adnotacji `@AllowedStatus` do projektu;
 - Zapis rozmowy: `ai-log/05-walidacja-r1-4.md` (eksport sesji)
 - Commity: `<hash>` (kod z AI: reguły walidacji w `README.md`; handler i `@AllowedStatus` przepisane
 według przykładu AI)
+
+### 6. Problem Details i reguła biznesowa 409 R1.5
+
+- Narzędzie: Claude Code
+- Cel: wybór reguły biznesowej dającej 409 i miejsca jej sprawdzania; przegląd implementacji R1.5;
+wyjaśnienie `server.error.include-stacktrace`; decyzja, kiedy pisać testy
+- Co zrobiło AI: zaproponowało regułę „zamkniętego rachunku nie można zmienić”, sprawdzanie jej w encji
+`Account` i własne wyjątki zamiast `ResponseStatusException` w serwisie; przejrzało moją implementację
+i wskazało `ResponseStatusException` pozostały w `deleteAccount`, stały tekst `detail` zamiast
+`ex.getMessage()`, brak logowania w handlerze `Exception` i to, że `@RestControllerAdvice` obejmie
+też kontrolery Thymeleaf z R1.6; skompilowało projekt; wyjaśniło ścieżkę `/error` i działanie
+`include-stacktrace`; doradziło odłożenie testów do poziomu 5 (R5.1, R5.2)
+- Moja praca i sprawdzenie: `GlobalExceptionHandler` z obsługą walidacji, 404, 409 i błędów
+nieoczekiwanych, `AccountClosedException`, `NotFoundException`, sprawdzenie reguły w
+`Account.editAccount`, zmiany w `AccountService` i `AccountController`, `include-stacktrace: never`,
+opis reguły w `README.md` projektu
+- Zapis rozmowy: `ai-log/06-problem-details-r1-5.md` (eksport sesji)
+- Commity: `<hash>` (kod napisany samodzielnie, AI tylko doradzało i przeglądało)
