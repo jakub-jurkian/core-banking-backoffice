@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import bank.account.common.AccountClosedException;
 import bank.transaction.Transaction;
 
 import jakarta.persistence.Version;
@@ -65,6 +66,10 @@ public class Account {
     }
 
     public void editAccount(String ownerName, BigDecimal withdrawalLimit, AccountStatus status) {
+        if (this.status == AccountStatus.CLOSED) {
+            throw new AccountClosedException("The account is already closed.");
+        }
+
         this.ownerName = ownerName;
         this.withdrawalLimit = withdrawalLimit;
         this.status = status;

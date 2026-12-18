@@ -16,3 +16,10 @@ The same rules apply when an account is created (`POST /api/accounts`) and when 
   lifecycle. On change any of the three values passes validation.
 - Invalid data returns `400 Bad Request` with the invalid fields and their messages, and
   nothing is saved.
+
+
+## Business Rules
+
+A `CLOSED` account cannot be changed. A PUT /api/accounts/{id} on a closed account returns 409. Response is Problem Details.
+
+Account with existing transactions cannot be deleted.
