@@ -181,3 +181,25 @@ zmiany spoza R2.2 na gałęzi; skompilowało projekt; podało sposób pokazania 
 `findAll()`, logowanie SQL w `application.yml`; uwag z przeglądu nie wprowadzałem (nieistotne dla R2.2)
 - Zapis rozmowy: `ai-log/09-lista-bez-n-plus-1-r2-2.md` (eksport sesji)
 - Commity: `<hash>` (kod napisany samodzielnie, AI tylko przeglądało)
+
+### 10. Stronicowanie i filtr w bazie R2.3
+
+- Narzędzie: Claude Code
+- Cel: sposób jawnego ustawienia domyślnego rozmiaru strony i górnego limitu; przegląd stronicowania
+i filtra po statusie; wyjaśnienie błędu Thymeleaf w formularzu filtra; stronicowanie w panelu
+- Co zrobiło AI: przejrzało zmiany i wskazało `PagedModel` w serwisie, utratę sortowania po id,
+zbędne nadpisanie `findAll(Pageable)`, brak filtra i zepsuty szablon listy; doradziło
+`spring.data.web.pageable.default-page-size`/`max-page-size` w `application.yml` z
+`@PageableDefault(sort = "id")` i opisało, jak Spring obcina zbyt duży rozmiar; zaproponowało
+`findByStatus(status, pageable)`; uruchomiło kopię aplikacji na porcie 8081 i sprawdziło rozmiar
+domyślny, limit 50, filtr (liczba elementów z filtrem, `WHERE` w zapytaniu `count`), 400 dla złego
+statusu i 500 dla `?sort=foo`; wyjaśniło błąd `th:field` bez `th:object` i podało `<select name="status">`
+z `th:selected`; rozpisało plan stronicowania w Thymeleaf i napisało je w `accounts.html` (licznik
+wyników, poprzednia/następna, numery stron, ukryte pole `size`), sprawdzone w przeglądarce
+- Moja praca i sprawdzenie: konfiguracja w `application.yml`, `@PageableDefault` i parametr `status`
+w obu kontrolerach, `findByStatus` w `AccountRepository`, `getAllAccounts(status, pageable)` zwracające
+`Page`, `PagedModel` w `AccountController`, formularz filtra w `accounts.html`, obsługa
+`PropertyReferenceException` (400) w `GlobalExceptionHandler`
+- Zapis rozmowy: `ai-log/10-stronicowanie-i-filtr-r2-3.md` (eksport sesji)
+- Commity: `<hash>` (kod z AI: stronicowanie w `accounts.html`, formularz filtra według przykładu AI;
+reszta napisana samodzielnie)

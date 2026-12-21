@@ -1,8 +1,10 @@
 package bank.account.controller;
 
 import java.net.URI;
-import java.util.List;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.data.web.PagedModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,7 +13,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import bank.account.AccountStatus;
 import bank.account.dto.AccountCreateRequest;
 import bank.account.dto.AccountResponse;
 import bank.account.dto.AccountUpdateRequest;
@@ -28,8 +33,8 @@ public class AccountController {
     }
 
     @GetMapping
-    public ResponseEntity<List<AccountResponse>> getAccounts() {
-        return ResponseEntity.ok(accountService.getAllAccounts());
+    public ResponseEntity<PagedModel<AccountResponse>> getAccounts(@RequestParam(required = false) AccountStatus status, @PageableDefault(sort = "id") Pageable pageable) {
+        return ResponseEntity.ok(new PagedModel<>(accountService.getAllAccounts(status, pageable)));
     }
 
     @GetMapping("/{id}")
