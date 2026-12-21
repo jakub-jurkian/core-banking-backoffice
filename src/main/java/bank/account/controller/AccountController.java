@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import bank.account.dto.AccountCreateDto;
-import bank.account.dto.AccountDto;
-import bank.account.dto.AccountEditDto;
+import bank.account.dto.AccountCreateRequest;
+import bank.account.dto.AccountResponse;
+import bank.account.dto.AccountUpdateRequest;
 import bank.account.service.AccountService;
 import jakarta.validation.Valid;
 
@@ -28,17 +28,17 @@ public class AccountController {
     }
 
     @GetMapping
-    public ResponseEntity<List<AccountDto>> getAccounts() {
-        return ResponseEntity.ok(accountService.getAccounts());
+    public ResponseEntity<List<AccountResponse>> getAccounts() {
+        return ResponseEntity.ok(accountService.getAllAccounts());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AccountDto> getAccount(@PathVariable Long id) {
+    public ResponseEntity<AccountResponse> getAccount(@PathVariable Long id) {
         return ResponseEntity.ok(accountService.getAccount(id));
     }
 
     @PostMapping
-    public ResponseEntity<Void> addAccount(@RequestBody @Valid AccountCreateDto request) {
+    public ResponseEntity<Void> createAccount(@RequestBody @Valid AccountCreateRequest request) {
         Long accountId = accountService.addAccount(request);
         return ResponseEntity.created(URI.create("/api/accounts/" + accountId)).build();
     }
@@ -50,7 +50,7 @@ public class AccountController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> editAccount(@PathVariable Long id, @RequestBody @Valid AccountEditDto request) {
+    public ResponseEntity<Void> updateAccount(@PathVariable Long id, @RequestBody @Valid AccountUpdateRequest request) {
         accountService.editAccount(id, request);
         return ResponseEntity.ok().build();
     }

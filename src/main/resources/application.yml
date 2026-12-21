@@ -8,5 +8,11 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update # R1.1
+    properties:
+      hibernate:
+        format_sql: true
   thymeleaf:
     cache: false
+logging:
+  level:
+    org.hibernate.SQL: debug

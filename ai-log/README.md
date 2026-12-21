@@ -165,3 +165,19 @@ biznesowych transakcji do R3.1; przy ponownym przeglądzie wykryło, że `POST` 
 `TransactionResponse`, gettery w `Transaction`, `findByAccountId` i poprawki po obu przeglądach
 - Zapis rozmowy: `ai-log/08-relacja-1n-r2-1.md` (eksport sesji)
 - Commity: `<hash>` (kod napisany samodzielnie, AI tylko przeglądało)
+
+### 9. Lista podrzędnych bez N+1 R2.2
+
+- Narzędzie: Claude Code
+- Cel: sprawdzenie, czy samodzielnie napisana lista wszystkich transakcji spełnia R2.2 (pole tekstowe
+rachunku na liście, liczba zapytań SQL niezależna od liczby transakcji)
+- Co zrobiło AI: przejrzało `TransactionRepository`, `TransactionService`, `TransactionController`,
+`TransactionResponse` i `application.yml`; potwierdziło, że `@EntityGraph(attributePaths = "account")`
+na `findAll()` ładuje transakcje z rachunkami jednym zapytaniem z `LEFT JOIN`, a lista transakcji
+jednego rachunku też nie ma N+1; wskazało niezgodność pakietu `AccountClosedException` z katalogiem
+`exception/`, globalny skutek nadpisania `findAll()` (propozycja nazwanej metody z sortowaniem) i
+zmiany spoza R2.2 na gałęzi; skompilowało projekt; podało sposób pokazania jednego zapytania w logu SQL
+- Moja praca i sprawdzenie: endpoint `GET /api/transactions`, `getAllTransactions`, `@EntityGraph` na
+`findAll()`, logowanie SQL w `application.yml`; uwag z przeglądu nie wprowadzałem (nieistotne dla R2.2)
+- Zapis rozmowy: `ai-log/09-lista-bez-n-plus-1-r2-2.md` (eksport sesji)
+- Commity: `<hash>` (kod napisany samodzielnie, AI tylko przeglądało)

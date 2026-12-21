@@ -25,7 +25,7 @@ public class TransactionService {
     }
 
     @Transactional(readOnly = true)
-    public List<TransactionResponse> getTransactions(Long accountId) {
+    public List<TransactionResponse> getAccountTransactions(Long accountId) {
         accountRepository.findById(accountId)
                 .orElseThrow(() -> new NotFoundException("Account with id " + accountId + " not found"));
 
@@ -34,19 +34,25 @@ public class TransactionService {
     }
 
     @Transactional
-    public Long addTransaction(Long accountId, TransactionCreateRequest req) {
+    public Long addTransaction(Long accountId, TransactionCreateRequest request) {
 
         Account account = accountRepository.findById(accountId)
                 .orElseThrow(() -> new NotFoundException("Account with id " + accountId + " not found"));
 
-        Transaction newTransaction = new Transaction(account, req.type(), req.amount(), req.title());
+        Transaction newTransaction = new Transaction(account, request.type(), request.amount(), request.title());
         Transaction createdTransaction = transactionRepository.save(newTransaction);
-        if (req.type() == TransactionType.DEPOSIT) {
-            account.deposit(req.amount());
+        if (request.type() == TransactionType.DEPOSIT) {
+            account.deposit(request.amount());
         } else {
-            account.withdraw(req.amount());
+            account.withdraw(request.amount());
         }
 
         return createdTransaction.getId();
+    }
+
+    @Transactional(readOnly = true)
+    public List<TransactionResponse> getAllTransactions() {
+        List<Transaction> allTransactions = transactionRepository.findAll();
+        return allTransactions.stream().map(TransactionResponse::from).toList();
     }
 }

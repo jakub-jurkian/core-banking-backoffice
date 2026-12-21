@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import bank.account.AccountStatus;
 import bank.account.service.AccountService;
 import jakarta.validation.Valid;
-import bank.account.dto.AccountCreateDto;
+import bank.account.dto.AccountCreateRequest;
 
 @Controller
 @RequestMapping("/accounts")
@@ -24,20 +24,20 @@ public class AccountViewController {
 
     @GetMapping
     public String listAccounts(Model model) {
-        model.addAttribute("accounts", accountService.getAccounts());
+        model.addAttribute("accounts", accountService.getAllAccounts());
         return "accounts"; // renders src/main/resources/templates/accounts.html
     }
 
     @GetMapping("/new")
     public String showForm(Model model) {
-        model.addAttribute("account", new AccountCreateDto("", null, null));
+        model.addAttribute("account", new AccountCreateRequest("", null, null));
         model.addAttribute("statuses", AccountStatus.values());
         return "account-form";
     }
 
     @PostMapping
     public String addAccount(
-            @Valid @ModelAttribute("account") AccountCreateDto request,
+            @Valid @ModelAttribute("account") AccountCreateRequest request,
             BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
             model.addAttribute("statuses", AccountStatus.values());
