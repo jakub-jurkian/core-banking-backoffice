@@ -8,9 +8,29 @@
   <body>
     <h1>Accounts</h1>
 
-    <p th:if="${#lists.isEmpty(accounts)}">No accounts yet.</p>
+    <p th:if="${accounts.empty}">No accounts yet.</p>
 
-    <table th:unless="${#lists.isEmpty(accounts)}">
+    <div>
+      <form method="get" th:action="@{/accounts}">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="">All</option>
+          <option
+            th:each="s : ${statuses}"
+            th:value="${s}"
+            th:text="${s}"
+            th:selected="${param.status != null and param.status[0] == s.name()}"
+          >
+            ACTIVE
+          </option>
+        </select>
+        <!-- keeps the chosen page size; no "page" field, so a new filter starts at page 0 -->
+        <input type="hidden" name="size" th:value="${accounts.size}" />
+        <button type="submit">Filter</button>
+      </form>
+    </div>
+
+    <table th:unless="${accounts.empty}">
       <thead>
         <tr>
           <th>ID</th>
@@ -32,6 +52,39 @@
         </tr>
       </tbody>
     </table>
+
+    <p th:text="|${accounts.totalElements} accounts found|">21 accounts found</p>
+
+    <!-- Spring counts pages from 0: URLs use accounts.number, the screen shows number + 1.
+         Every link sends page, size and status, so the filter survives paging. -->
+    <nav
+      th:if="${accounts.totalPages > 1 and !accounts.empty}"
+      th:with="currentStatus=${param.status != null ? param.status[0] : null}"
+    >
+      <a
+        th:if="${accounts.hasPrevious()}"
+        th:href="@{/accounts(page=${accounts.number - 1}, size=${accounts.size}, status=${currentStatus})}"
+        >« Previous</a
+      >
+
+      <span th:each="i : ${#numbers.sequence(0, accounts.totalPages - 1)}">
+        <a
+          th:unless="${i == accounts.number}"
+          th:href="@{/accounts(page=${i}, size=${accounts.size}, status=${currentStatus})}"
+          th:text="${i + 1}"
+          >1</a
+        >
+        <strong th:if="${i == accounts.number}" th:text="${i + 1}">1</strong>
+      </span>
+
+      <a
+        th:if="${accounts.hasNext()}"
+        th:href="@{/accounts(page=${accounts.number + 1}, size=${accounts.size}, status=${currentStatus})}"
+        >Next »</a
+      >
+
+      <span th:text="|Page ${accounts.number + 1} of ${accounts.totalPages}|">Page 1 of 3</span>
+    </nav>
 
     <a th:href="@{/accounts/new}">Create new account</a>
   </body>

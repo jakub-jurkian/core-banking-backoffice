@@ -1,14 +1,14 @@
 package bank.account.service;
 
-import java.util.List;
-
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import bank.account.Account;
+import bank.account.AccountStatus;
 import bank.account.dto.AccountCreateRequest;
 import bank.account.dto.AccountResponse;
 import bank.account.dto.AccountUpdateRequest;
@@ -27,9 +27,15 @@ public class AccountService {
     }
 
     @Transactional(readOnly = true)
-    public List<AccountResponse> getAllAccounts() {
-        List<Account> accounts = accountRepository.findAll(Sort.by(Sort.Direction.ASC, "id"));
-        return accounts.stream().map(AccountResponse::from).toList();
+    public Page<AccountResponse> getAllAccounts(AccountStatus status,
+            Pageable pageable) {
+        if (status == null) {
+            return accountRepository.findAll(pageable)
+                    .map(AccountResponse::from);
+        } else {
+            return accountRepository.findByStatus(status, pageable)
+                    .map(AccountResponse::from);
+        }
     }
 
     @Transactional(readOnly = true)
