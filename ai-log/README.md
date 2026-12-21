@@ -148,3 +148,20 @@ po id w `AccountService`, poprawki po przeglądzie
 - Commity: `<hash>` (kod z AI: tabela w `accounts.html`, formularz z `th:field` i
 `@RestControllerAdvice(annotations = RestController.class)` według przykładu AI; reszta napisana
 samodzielnie)
+
+### 8. Encja podrzędna i relacja 1:N R2.1
+
+- Narzędzie: Claude Code
+- Cel: przegląd napisanej encji podrzędnej `Transaction` i endpointów transakcji
+względem wymagań R2.1; decyzja, czy dodawać teraz reguły biznesowe dla transakcji
+- Co zrobiło AI: przejrzało encje, kontroler, serwis, DTO i repozytorium transakcji; potwierdziło
+`@ManyToOne`/`@OneToMany(mappedBy)`, listę transakcji rachunku, dodanie transakcji i 404; wskazało brak
+walidacji `TransactionCreateRequest` (500 przy `type: null`, ujemne kwoty), brak opisu encji w
+`README.md`, nieużywany import, brak `@Transactional(readOnly = true)` przy leniwym `account`,
+`Location` wskazujący nieistniejący adres i drobne poprawki stylu; doradziło odłożenie reguł
+biznesowych transakcji do R3.1; przy ponownym przeglądzie wykryło, że `POST` przestał wołać serwis
+(201 bez zapisu i bez 404) oraz ukośnik na końcu `Location`; skompilowało projekt
+- Moja praca i sprawdzenie: `TransactionController`, `TransactionService`, `TransactionCreateRequest`,
+`TransactionResponse`, gettery w `Transaction`, `findByAccountId` i poprawki po obu przeglądach
+- Zapis rozmowy: `ai-log/08-relacja-1n-r2-1.md` (eksport sesji)
+- Commity: `<hash>` (kod napisany samodzielnie, AI tylko przeglądało)
