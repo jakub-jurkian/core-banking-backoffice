@@ -9,9 +9,9 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import bank.account.Account;
-import bank.account.dto.AccountCreateDto;
-import bank.account.dto.AccountDto;
-import bank.account.dto.AccountEditDto;
+import bank.account.dto.AccountCreateRequest;
+import bank.account.dto.AccountResponse;
+import bank.account.dto.AccountUpdateRequest;
 import bank.account.repository.AccountRepository;
 import bank.common.NotFoundException;
 import bank.transaction.repository.TransactionRepository;
@@ -27,21 +27,21 @@ public class AccountService {
     }
 
     @Transactional(readOnly = true)
-    public List<AccountDto> getAccounts() {
+    public List<AccountResponse> getAllAccounts() {
         List<Account> accounts = accountRepository.findAll(Sort.by(Sort.Direction.ASC, "id"));
-        return accounts.stream().map(AccountDto::from).toList();
+        return accounts.stream().map(AccountResponse::from).toList();
     }
 
     @Transactional(readOnly = true)
-    public AccountDto getAccount(Long id) {
+    public AccountResponse getAccount(Long id) {
         return accountRepository.findById(id)
-                .map(AccountDto::from)
+                .map(AccountResponse::from)
                 .orElseThrow(() -> new NotFoundException("Account with id " + id + " not found"));
     }
 
     @Transactional
-    public Long addAccount(AccountCreateDto req) {
-        Account account = new Account(req.ownerName(), req.withdrawalLimit(), req.status());
+    public Long addAccount(AccountCreateRequest request) {
+        Account account = new Account(request.ownerName(), request.withdrawalLimit(), request.status());
         Account createdAccount = accountRepository.save(account);
         return createdAccount.getId();
     }
@@ -65,10 +65,10 @@ public class AccountService {
     // Hibernate's dirty checking will automatically generate and execute
     // the UPDATE SQL statement when the transaction commits—you don't even need an
     // explicit accountRepository.save(x) call.
-    public void editAccount(Long id, AccountEditDto req) {
+    public void editAccount(Long id, AccountUpdateRequest request) {
         Account account = accountRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Account with id " + id + " not found"));
 
-        account.editAccount(req.ownerName(), req.withdrawalLimit(), req.status());
+        account.update(request.ownerName(), request.withdrawalLimit(), request.status());
     }
 }

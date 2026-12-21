@@ -24,15 +24,20 @@ public class TransactionController {
     }
 
     @GetMapping("/api/accounts/{accountId}/transactions")
-    public ResponseEntity<List<TransactionResponse>> getTransactions(@PathVariable Long accountId) {
-        return ResponseEntity.ok(transactionService.getTransactions(accountId));
+    public ResponseEntity<List<TransactionResponse>> getAccountTransactions(@PathVariable Long accountId) {
+        return ResponseEntity.ok(transactionService.getAccountTransactions(accountId));
     }
 
     @PostMapping("/api/accounts/{accountId}/transactions")
-    public ResponseEntity<Void> addTransaction(@PathVariable Long accountId,
-            @RequestBody @Valid TransactionCreateRequest req) {
-        transactionService.addTransaction(accountId, req);
+    public ResponseEntity<Void> createTransaction(@PathVariable Long accountId,
+            @RequestBody @Valid TransactionCreateRequest request) {
+        transactionService.addTransaction(accountId, request);
         return ResponseEntity.created(URI.create("/api/accounts/" + accountId + "/transactions"))
                 .build();
+    }
+
+    @GetMapping("/api/transactions")
+    public ResponseEntity<List<TransactionResponse>> getAllTransactions() {
+        return ResponseEntity.ok(transactionService.getAllTransactions());
     }
 }
