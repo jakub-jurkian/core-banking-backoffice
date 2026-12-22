@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import bank.account.exception.AccountClosedException;
+import bank.account.exception.InsufficientFundsException;
 import bank.transaction.Transaction;
 
 import jakarta.persistence.Version;
@@ -58,10 +59,19 @@ public class Account {
     }
 
     public void deposit(BigDecimal amount) {
+        if(amount.signum() <= 0) {
+            throw new IllegalArgumentException("Deposit amount must be positive.");
+        }
         this.balance = this.balance.add(amount);
     }
 
     public void withdraw(BigDecimal amount) {
+        if(amount.signum() <= 0) {
+            throw new IllegalArgumentException("Withdrawal amount must be positive.");
+        }
+        if (this.balance.compareTo(amount) < 0) {
+            throw new InsufficientFundsException("You have insufficient funds for this operation.");
+        }
         this.balance = this.balance.subtract(amount);
     }
 

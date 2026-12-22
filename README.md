@@ -23,3 +23,28 @@ The same rules apply when an account is created (`POST /api/accounts`) and when 
 A `CLOSED` account cannot be changed. A PUT /api/accounts/{id} on a closed account returns 409. Response is Problem Details.
 
 Account with existing transactions cannot be deleted.
+
+## One operation, two tables
+
+`POST /api/accounts/{accountId}/transactions` posts a deposit or a withdrawal. It changes two
+tables in one database transaction (`@Transactional` on `TransactionService.addTransaction`):
+
+1. `transactions`: a new row is inserted.
+2. `account`: `balance` is increased by a deposit or decreased by a withdrawal.
+
+Either both changes are saved or neither is. If anything fails, also after the first write, the
+whole operation is rolled back.
+
+| Situation                                                  | Response          | Saved              |
+|------------------------------------------------------------|-------------------|--------------------|
+| Correct deposit or withdrawal                              | `201 Created`     | both changes       |
+| Invalid data, e.g. an amount that is zero or negative      | `400 Bad Request` | nothing            |
+| The account does not exist                                 | `404 Not Found`   | nothing            |
+| Withdrawal greater than the balance                        | `409 Conflict`    | nothing            |
+| Another request changed the same account at the same time  | `409 Conflict`    | nothing            |
+
+- Invalid data is rejected by validation before the database transaction starts.
+- The last case is detected by the account's `@Version` field. The `transactions` row is already
+  inserted when the balance update fails, so the rollback removes it. Without this check, one
+  of the two balance changes could be lost.
+- All errors are returned as Problem Details.
