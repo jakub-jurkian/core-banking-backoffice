@@ -221,3 +221,19 @@ sekcji w `README.md`, poprawki po przeglądzie; limit wypłaty i status rachunku
 - Zapis rozmowy: `ai-log/11-transakcja-dwie-tabele-r3-1.md` (eksport sesji)
 - Commity: `<hash>` (tekst z AI: sekcja „One operation, two tables" w `README.md` według mojego szkicu;
 kod napisany samodzielnie, AI tylko przeglądało i testowało)
+
+### 12. Wersja encji i konflikt 409 R3.2
+
+- Narzędzie: Claude Code
+- Cel: sprawdzenie, czy samodzielnie napisana obsługa wersji rachunku spełnia R3.2; opis tej reguły
+w `README.md` projektu
+- Co zrobiło AI: przejrzało zmiany i potwierdziło, że spełniają wymaganie; uruchomiło kopię aplikacji na
+osobnej, tymczasowej bazie i sprawdziło 200 dla aktualnej wersji, 409 dla nieaktualnej (także po
+wpłacie), 400 bez `version`, 404, 409 dla zamkniętego rachunku oraz 20 równoległych PUT z tą samą wersją
+(jeden 200, dziewiętnaście 409); wskazało brak opisu w `README.md` i dopisało go; wyjaśniło, po co jest
+i ręczne porównanie wersji, i `@Version`
+- Moja praca i sprawdzenie: pole `version` w `AccountResponse` i `AccountUpdateRequest`, `getVersion` w
+`Account`, porównanie wersji w `AccountService.editAccount`
+- Zapis rozmowy: `ai-log/12-wersja-encji-409-r3-2.md` (eksport sesji)
+- Commity: `<hash>` (tekst z AI: opis `version` i reguły 409 w `README.md`; kod napisany samodzielnie, AI
+tylko przeglądało i testowało)

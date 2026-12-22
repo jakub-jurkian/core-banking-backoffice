@@ -12,7 +12,8 @@ public record AccountResponse(
         BigDecimal balance,
         BigDecimal withdrawalLimit,
         AccountStatus status,
-        LocalDateTime openedAt) {
+        LocalDateTime openedAt,
+        Long version) {
     public static AccountResponse from(Account a) {
         return new AccountResponse(
                 a.getId(),
@@ -20,6 +21,7 @@ public record AccountResponse(
                 a.getBalance(),
                 a.getWithdrawalLimit(),
                 a.getStatus(),
-                a.getOpenedAt());
+                a.getOpenedAt(),
+                a.getVersion());
     }
 }
