@@ -10,6 +10,7 @@ The same rules apply when an account is created (`POST /api/accounts`) and when 
 | `ownerName`       | not blank, 2–30 characters                                                                       |
 | `withdrawalLimit` | required, from `0.00` to `20000.00`, at most 2 decimal places                                    |
 | `status`          | required, one of `ACTIVE`, `FROZEN`, `CLOSED`; a new account may only be `ACTIVE` or `FROZEN`    |
+| `version`         | required on change only; the value last read with `GET /api/accounts/{id}`                       |
 
 - The withdrawal limit is the largest amount of a single withdrawal, not a daily limit.
 - `CLOSED` is not allowed on create, because closing an account is a later step in its
@@ -23,6 +24,11 @@ The same rules apply when an account is created (`POST /api/accounts`) and when 
 A `CLOSED` account cannot be changed. A PUT /api/accounts/{id} on a closed account returns 409. Response is Problem Details.
 
 Account with existing transactions cannot be deleted.
+
+An account cannot be changed based on outdated data. `GET /api/accounts/{id}` returns the account's
+`version`, and `PUT /api/accounts/{id}` must send it back. If the account has changed since it was
+read (also by a deposit or a withdrawal), the versions differ, the PUT returns 409 as Problem
+Details and nothing is saved. The client has to read the account again and repeat the change.
 
 ## One operation, two tables
 

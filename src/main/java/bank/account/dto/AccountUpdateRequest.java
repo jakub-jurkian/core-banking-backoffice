@@ -19,5 +19,8 @@ public record AccountUpdateRequest(@NotBlank(message = "owner name is required")
         @Digits(integer = 5, fraction = 2, message = "withdrawal limit can have at most 2 decimal places")
         BigDecimal withdrawalLimit,
         @NotNull(message = "status is required")
-        AccountStatus status) {
+        AccountStatus status,
+        @NotNull(message = "version is required")
+        Long version
+) {
 }

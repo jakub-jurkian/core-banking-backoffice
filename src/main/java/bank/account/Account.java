@@ -59,14 +59,14 @@ public class Account {
     }
 
     public void deposit(BigDecimal amount) {
-        if(amount.signum() <= 0) {
+        if (amount.signum() <= 0) {
             throw new IllegalArgumentException("Deposit amount must be positive.");
         }
         this.balance = this.balance.add(amount);
     }
 
     public void withdraw(BigDecimal amount) {
-        if(amount.signum() <= 0) {
+        if (amount.signum() <= 0) {
             throw new IllegalArgumentException("Withdrawal amount must be positive.");
         }
         if (this.balance.compareTo(amount) < 0) {
@@ -115,5 +115,9 @@ public class Account {
 
     public LocalDateTime getOpenedAt() {
         return this.openedAt;
+    }
+
+    public Long getVersion() {
+        return this.version;
     }
 }

@@ -3,6 +3,7 @@ package bank.account.service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -75,6 +76,9 @@ public class AccountService {
         Account account = accountRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Account with id " + id + " not found"));
 
+        if (!account.getVersion().equals(request.version())) {
+            throw new ObjectOptimisticLockingFailureException(Account.class, id);
+        }
         account.update(request.ownerName(), request.withdrawalLimit(), request.status());
     }
 }
