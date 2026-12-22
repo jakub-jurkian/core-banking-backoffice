@@ -35,8 +35,6 @@ git log --stat --grep="AI-Assisted"      # te same commity z listą zmienionych 
 
 ## Wpisy
 
-Trzy wpisy poniżej to przykłady do usunięcia.
-
 ### 1. Analiza wymagań i domena projektu
 
 - Narzędzie: Claude Code
@@ -108,7 +106,7 @@ w `README.md` projektu (według mojej treści);
 `spring-boot-starter-validation`, status w konstruktorze i `editAccount` encji `Account`, treść reguł
 walidacji; przepisanie handlera i adnotacji `@AllowedStatus` do projektu;
 - Zapis rozmowy: `ai-log/05-walidacja-r1-4.md` (eksport sesji)
-- Commity: `<hash>` (kod z AI: reguły walidacji w `README.md`; handler i `@AllowedStatus` przepisane
+- Commity: `ce452c9` (kod z AI: reguły walidacji w `README.md`; handler i `@AllowedStatus` przepisane
 według przykładu AI)
 
 ### 6. Problem Details i reguła biznesowa 409 R1.5
@@ -127,7 +125,7 @@ nieoczekiwanych, `AccountClosedException`, `NotFoundException`, sprawdzenie regu
 `Account.editAccount`, zmiany w `AccountService` i `AccountController`, `include-stacktrace: never`,
 opis reguły w `README.md` projektu
 - Zapis rozmowy: `ai-log/06-problem-details-r1-5.md` (eksport sesji)
-- Commity: `<hash>` (kod napisany samodzielnie, AI tylko doradzało i przeglądało)
+- Commity: `7c9dc12` (kod napisany samodzielnie, AI tylko doradzało i przeglądało)
 
 ### 7. Panel Thymeleaf z formularzem R1.6
 
@@ -145,7 +143,7 @@ powrotnego; zaproponowało testy panelu, komunikat flash po przekierowaniu i ogr
 zapisem (Post/Redirect/Get), szablony `accounts.html` i `account-form.html`, `style.css`, sortowanie
 po id w `AccountService`, poprawki po przeglądzie
 - Zapis rozmowy: `ai-log/07-panel-thymeleaf-r1-6.md` (eksport sesji)
-- Commity: `<hash>` (kod z AI: tabela w `accounts.html`, formularz z `th:field` i
+- Commity: `e7b690a` (kod z AI: tabela w `accounts.html`, formularz z `th:field` i
 `@RestControllerAdvice(annotations = RestController.class)` według przykładu AI; reszta napisana
 samodzielnie)
 
@@ -164,7 +162,7 @@ biznesowych transakcji do R3.1; przy ponownym przeglądzie wykryło, że `POST` 
 - Moja praca i sprawdzenie: `TransactionController`, `TransactionService`, `TransactionCreateRequest`,
 `TransactionResponse`, gettery w `Transaction`, `findByAccountId` i poprawki po obu przeglądach
 - Zapis rozmowy: `ai-log/08-relacja-1n-r2-1.md` (eksport sesji)
-- Commity: `<hash>` (kod napisany samodzielnie, AI tylko przeglądało)
+- Commity: `0a32d4e` (kod napisany samodzielnie, AI tylko przeglądało)
 
 ### 9. Lista podrzędnych bez N+1 R2.2
 
@@ -180,7 +178,7 @@ zmiany spoza R2.2 na gałęzi; skompilowało projekt; podało sposób pokazania 
 - Moja praca i sprawdzenie: endpoint `GET /api/transactions`, `getAllTransactions`, `@EntityGraph` na
 `findAll()`, logowanie SQL w `application.yml`; uwag z przeglądu nie wprowadzałem (nieistotne dla R2.2)
 - Zapis rozmowy: `ai-log/09-lista-bez-n-plus-1-r2-2.md` (eksport sesji)
-- Commity: `<hash>` (kod napisany samodzielnie, AI tylko przeglądało)
+- Commity: `c10f7c9` (kod napisany samodzielnie, AI tylko przeglądało)
 
 ### 10. Stronicowanie i filtr w bazie R2.3
 
@@ -201,5 +199,25 @@ w obu kontrolerach, `findByStatus` w `AccountRepository`, `getAllAccounts(status
 `Page`, `PagedModel` w `AccountController`, formularz filtra w `accounts.html`, obsługa
 `PropertyReferenceException` (400) w `GlobalExceptionHandler`
 - Zapis rozmowy: `ai-log/10-stronicowanie-i-filtr-r2-3.md` (eksport sesji)
-- Commity: `<hash>` (kod z AI: stronicowanie w `accounts.html`, formularz filtra według przykładu AI;
+- Commity: `7c629d3` (kod z AI: stronicowanie w `accounts.html`, formularz filtra według przykładu AI;
 reszta napisana samodzielnie)
+
+### 11. Operacja na dwóch tabelach w jednej transakcji R3.1
+
+- Narzędzie: Claude Code
+- Cel: sprawdzenie, czy samodzielnie napisane dodawanie transakcji (wiersz w `transactions` i saldo w
+`account`) spełnia R3.1; dokończenie opisu operacji w `README.md` projektu
+- Co zrobiło AI: przejrzało `Account`, `TransactionService` i `GlobalExceptionHandler`; wskazało brak
+opisu operacji w `README.md`, przepuszczanie kwoty zero przez `== -1`, brak sprawdzania limitu wypłaty
+i statusu rachunku oraz błędny hash we wpisie 10; po przeniesieniu `save()` za `deposit()`/`withdraw()`
+doradziło powrót do zapisu na początku, żeby wycofanie po pierwszym zapisie dało się pokazać;
+dokończyło sekcję „One operation, two tables" na podstawie mojego szkicu; uruchomiło kopię aplikacji na
+osobnej, tymczasowej bazie i sprawdziło 201, 400, 404, 409 przy braku środków (`INSERT` w logu SQL, po
+wycofaniu brak wiersza i saldo bez zmian) oraz 409 przy dwóch jednoczesnych wpłatach
+- Moja praca i sprawdzenie: `InsufficientFundsException` i jego obsługa (409) w
+`GlobalExceptionHandler`, sprawdzanie kwoty i salda w `Account.deposit` i `Account.withdraw`, szkic
+sekcji w `README.md`, poprawki po przeglądzie; limit wypłaty i status rachunku odłożyłem na później
+(niewymagane w R3.1)
+- Zapis rozmowy: `ai-log/11-transakcja-dwie-tabele-r3-1.md` (eksport sesji)
+- Commity: `<hash>` (tekst z AI: sekcja „One operation, two tables" w `README.md` według mojego szkicu;
+kod napisany samodzielnie, AI tylko przeglądało i testowało)

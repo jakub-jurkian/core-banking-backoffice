@@ -24,6 +24,7 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import bank.account.exception.AccountClosedException;
+import bank.account.exception.InsufficientFundsException;
 
 @RestControllerAdvice(annotations = RestController.class)
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
@@ -97,6 +98,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         pd.setTitle("Conflict");
         pd.setDetail("The resource was modified by another request. Please reload and try again.");
         pd.setType(URI.create("https://example.com/problems/concurrent-modification"));
+        return pd;
+    }
+
+    @ExceptionHandler(InsufficientFundsException.class)
+    public ProblemDetail handleInsufficientFundsException(InsufficientFundsException ex) {
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        pd.setTitle("Insufficient Funds");
+        pd.setType(URI.create("https://example.com/problems/insufficient-funds"));
         return pd;
     }
 }
