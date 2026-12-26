@@ -25,6 +25,7 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 
 import bank.account.exception.AccountClosedException;
 import bank.account.exception.InsufficientFundsException;
+import bank.account.exception.WithdrawalLimitExceededException;
 
 @RestControllerAdvice(annotations = RestController.class)
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
@@ -106,6 +107,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
         pd.setTitle("Insufficient Funds");
         pd.setType(URI.create("https://example.com/problems/insufficient-funds"));
+        return pd;
+    }
+
+    @ExceptionHandler(WithdrawalLimitExceededException.class)
+    public ProblemDetail handleWithdrawalLimitExceededException(WithdrawalLimitExceededException ex) {
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        pd.setTitle("Withdrawal limit exceeded");
+        pd.setType(URI.create("https://example.com/problems/withdrawal-limit-exceeded"));
         return pd;
     }
 }

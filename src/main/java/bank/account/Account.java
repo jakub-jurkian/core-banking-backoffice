@@ -7,6 +7,7 @@ import java.util.List;
 
 import bank.account.exception.AccountClosedException;
 import bank.account.exception.InsufficientFundsException;
+import bank.account.exception.WithdrawalLimitExceededException;
 import bank.transaction.Transaction;
 
 import jakarta.persistence.Version;
@@ -59,6 +60,9 @@ public class Account {
     }
 
     public void deposit(BigDecimal amount) {
+        if (this.status == AccountStatus.CLOSED) {
+            throw new AccountClosedException("The account is already closed.");
+        }
         if (amount.signum() <= 0) {
             throw new IllegalArgumentException("Deposit amount must be positive.");
         }
@@ -66,6 +70,12 @@ public class Account {
     }
 
     public void withdraw(BigDecimal amount) {
+        if (this.status == AccountStatus.CLOSED) {
+            throw new AccountClosedException("The account is already closed.");
+        }
+        if (amount.compareTo(withdrawalLimit) > 0) {
+            throw new WithdrawalLimitExceededException("This operation exceeds withdrawal limit.");
+        }
         if (amount.signum() <= 0) {
             throw new IllegalArgumentException("Withdrawal amount must be positive.");
         }

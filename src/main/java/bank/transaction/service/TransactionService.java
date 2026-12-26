@@ -7,9 +7,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import bank.account.Account;
 import bank.account.repository.AccountRepository;
+import bank.auditlog.AuditLogService;
 import bank.common.NotFoundException;
 import bank.transaction.Transaction;
-import bank.transaction.TransactionType;
 import bank.transaction.dto.TransactionCreateRequest;
 import bank.transaction.dto.TransactionResponse;
 import bank.transaction.repository.TransactionRepository;
@@ -18,10 +18,13 @@ import bank.transaction.repository.TransactionRepository;
 public class TransactionService {
     private final TransactionRepository transactionRepository;
     private final AccountRepository accountRepository;
+    private final AuditLogService auditLogService;
 
-    public TransactionService(TransactionRepository transactionRepository, AccountRepository accountRepository) {
+    public TransactionService(TransactionRepository transactionRepository, AccountRepository accountRepository,
+            AuditLogService auditLogService) {
         this.transactionRepository = transactionRepository;
         this.accountRepository = accountRepository;
+        this.auditLogService = auditLogService;
     }
 
     @Transactional(readOnly = true)
@@ -40,11 +43,16 @@ public class TransactionService {
                 .orElseThrow(() -> new NotFoundException("Account with id " + accountId + " not found"));
 
         Transaction newTransaction = new Transaction(account, request.type(), request.amount(), request.title());
+
+        auditLogService.record(
+                accountId,
+                request.type().name() + "_ATTEMPT",
+                "Amount: " + request.amount() + ", title: " + request.title());
+
         Transaction createdTransaction = transactionRepository.save(newTransaction);
-        if (request.type() == TransactionType.DEPOSIT) {
-            account.deposit(request.amount());
-        } else {
-            account.withdraw(request.amount());
+        switch (request.type()) {
+            case DEPOSIT -> account.deposit(request.amount());
+            case WITHDRAWAL -> account.withdraw(request.amount());
         }
 
         return createdTransaction.getId();
