@@ -1,10 +1,14 @@
 package bank.account.controller;
 
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
 
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.PagedModel;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,7 +37,8 @@ public class AccountController {
     }
 
     @GetMapping
-    public ResponseEntity<PagedModel<AccountResponse>> getAccounts(@RequestParam(required = false) AccountStatus status, @PageableDefault(sort = "id") Pageable pageable) {
+    public ResponseEntity<PagedModel<AccountResponse>> getAccounts(@RequestParam(required = false) AccountStatus status,
+            @PageableDefault(sort = "id") Pageable pageable) {
         return ResponseEntity.ok(new PagedModel<>(accountService.getAllAccounts(status, pageable)));
     }
 
@@ -58,5 +63,14 @@ public class AccountController {
     public ResponseEntity<Void> updateAccount(@PathVariable Long id, @RequestBody @Valid AccountUpdateRequest request) {
         accountService.editAccount(id, request);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/export")
+    public ResponseEntity<byte[]> exportAccounts() {
+        return ResponseEntity.ok()
+                .contentType(new MediaType("text", "csv", StandardCharsets.UTF_8))
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        ContentDisposition.attachment().filename("accounts.csv").build().toString())
+                .body(accountService.exportAccountsCsv());
     }
 }

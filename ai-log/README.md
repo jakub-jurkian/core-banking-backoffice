@@ -237,3 +237,14 @@ i ręczne porównanie wersji, i `@Version`
 - Zapis rozmowy: `ai-log/12-wersja-encji-409-r3-2.md` (eksport sesji)
 - Commity: `<hash>` (tekst z AI: opis `version` i reguły 409 w `README.md`; kod napisany samodzielnie, AI
 tylko przeglądało i testowało)
+
+### 13. Eksport CSV R4.2
+
+- Narzędzie: Grok Build (model Claude Opus 5.6)
+- Cel: sposób dodania eksportu rachunków do CSV w Spring Boot i sprawdzenie, czy są do tego wbudowane klasy
+- Co zrobiło AI: przejrzało wymagania i kod rachunków; wyjaśniło, że Spring Boot nie ma wbudowanego zapisu
+CSV, i zaproponowało Apache Commons CSV; podało gotowy kod `AccountCsvExporter`, `exportAccountsCsv`,
+endpointu `GET /api/accounts/export` i linku w panelu; wyjaśniło zapis przecinków i cudzysłowów w CSV
+- Moja praca i sprawdzenie: ręczne przeniesienie kodu do projektu i sprawdzenie, że eksport działa
+- Zapis rozmowy: `ai-log/13-eksport-csv-r4-2.md` (eksport sesji)
+- Commity: `<hash>` (kod eksportu według przykładu AI, dodany ręcznie)
