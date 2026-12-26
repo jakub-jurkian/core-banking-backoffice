@@ -1,7 +1,10 @@
 package bank.account.service;
 
+import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
@@ -21,10 +24,13 @@ import bank.transaction.repository.TransactionRepository;
 public class AccountService {
     private final AccountRepository accountRepository;
     private final TransactionRepository transactionRepository;
+    private final AccountCsvExporter accountCsvExporter;
 
-    public AccountService(AccountRepository accountRepository, TransactionRepository transactionRepository) {
+    public AccountService(AccountRepository accountRepository, TransactionRepository transactionRepository,
+            AccountCsvExporter accountCsvExporter) {
         this.accountRepository = accountRepository;
         this.transactionRepository = transactionRepository;
+        this.accountCsvExporter = accountCsvExporter;
     }
 
     @Transactional(readOnly = true)
@@ -80,5 +86,12 @@ public class AccountService {
             throw new ObjectOptimisticLockingFailureException(Account.class, id);
         }
         account.update(request.ownerName(), request.withdrawalLimit(), request.status());
+    }
+
+    @Transactional(readOnly = true)
+    public byte[] exportAccountsCsv() {
+        List<AccountResponse> accounts = accountRepository.findAll(Sort.by("id"))
+                .stream().map(AccountResponse::from).toList();
+        return accountCsvExporter.export(accounts);
     }
 }
